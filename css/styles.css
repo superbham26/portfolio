@@ -188,13 +188,14 @@ svg.art { height: auto; }
 .key .k-hot::before { border-top: 3px solid var(--hot); }
 
 .node { display: grid; place-items: center; min-height: 40px; padding: 6px 14px; background: var(--raised); border-radius: 4px; text-align: center; line-height: 1.25; }
-.routes { display: grid; grid-template-columns: auto auto minmax(40px, 1fr) auto; grid-template-rows: 1fr auto; column-gap: 0; row-gap: 14px; align-items: center; }
+.routes { height: 260px; display: grid; grid-template-columns: auto auto minmax(40px, 1fr) auto; grid-template-rows: 1fr auto; column-gap: 0; row-gap: 14px; align-items: center; }
 .routes .boss { background: var(--ink); color: var(--ground); font-weight: 600; min-height: 64px; margin-left: 28px; position: relative; }
 .routes .boss::before { content: ""; position: absolute; right: 100%; width: 28px; border-top: 2px solid var(--line-strong); }
 .routes svg { width: 100%; height: 100%; min-height: 0; }
 .routes path { stroke: var(--line-strong); stroke-width: 2; }
 .routes path.live { stroke: var(--hot); stroke-width: 3; }
-.routes .tools { display: grid; grid-template-rows: repeat(3, 1fr); align-items: center; height: 100%; }
+.routes .tools { display: grid; grid-template-rows: repeat(5, 1fr); align-items: center; height: 100%; }
+.routes .tools .node { min-height: 32px; padding-block: 4px; }
 .routes .tools .live { box-shadow: inset 0 0 0 2px var(--hot); }
 .routes .memory { grid-column: 1 / -1; background: none; box-shadow: inset 0 0 0 1px var(--line-strong); min-height: 36px; }
 
@@ -253,9 +254,10 @@ svg.art { height: auto; }
 .skills div { display: grid; grid-template-columns: 4fr 8fr; gap: 4px 32px; padding: 18px 0; border-bottom: 1px solid var(--line); }
 .skills dt { font-weight: 600; }
 .skills dd { max-width: 74ch; }
-.edu { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 32px; border-top: 1px solid var(--line-strong); padding-top: 24px; margin-top: 40px; }
-.edu h3 { font-size: 22px; margin-bottom: 8px; }
-.edu li + li { margin-top: 8px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(72px, 9vw, 128px) 32px; }
+.pair-body { border-top: 1px solid var(--line-strong); padding-top: 24px; margin-top: 40px; }
+.pair h3 { font-size: 22px; margin-bottom: 8px; }
+.pair li + li { margin-top: 8px; }
 
 /* Contact and footer */
 .contact { margin-top: clamp(80px, 10vw, 140px); padding: clamp(56px, 8vw, 112px) var(--gutter); background: var(--ink); color: var(--ground); display: grid; grid-template-columns: 7fr 5fr; gap: 32px clamp(28px, 5vw, 80px); align-items: end; }
@@ -273,7 +275,7 @@ footer { display: flex; justify-content: space-between; gap: 16px; padding: 22px
 .lead { font-size: 20px; line-height: 1.45; margin-top: 14px; }
 .details .result, .sheet .result { margin-top: 28px; font-weight: 500; }
 .details .result b, .sheet .result b { font-size: clamp(48px, 8vw, 76px); display: block; line-height: 1.05; }
-.flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 32px; font-size: 15px; line-height: 1.35; }
+.flow { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 22px; margin-top: 32px; font-size: 15px; line-height: 1.35; }
 .flow li { background: var(--panel); border-radius: 4px; padding: 14px; position: relative; }
 .flow li + li::before { content: ""; position: absolute; right: 100%; top: 50%; width: 22px; border-top: 2px solid var(--line-strong); }
 .flow li:last-child { box-shadow: inset 0 0 0 2px var(--hot); }
@@ -305,7 +307,7 @@ dialog.sheet[open] { animation: rise 0.28s cubic-bezier(0.2, 0.8, 0.2, 1); }
 }
 @media (max-width: 860px) {
     .panel, .panel.wide { grid-column: 1 / -1; }
-    .ask, .org, .edu, .contact { grid-template-columns: 1fr; }
+    .ask, .org, .pair, .contact { grid-template-columns: 1fr; }
     .rows a { grid-template-columns: 1fr auto; }
     .rows a p:not(.result) { grid-column: 1; }
     .rows .result { grid-column: 2; grid-row: 1 / 3; text-align: right; max-width: 11em; }
@@ -338,14 +340,14 @@ dialog.sheet[open] { animation: rise 0.28s cubic-bezier(0.2, 0.8, 0.2, 1); }
     .rows a { grid-template-columns: 1fr; }
     .rows .result { grid-area: auto; text-align: left; max-width: none; margin-top: 4px; }
     .rows .result b { display: inline; margin-right: 4px; }
-    .routes { grid-template-columns: auto minmax(24px, 1fr) auto; height: 290px; grid-template-rows: auto 1fr auto; }
+    .routes { grid-template-columns: auto minmax(24px, 1fr) auto; height: 350px; grid-template-rows: auto 1fr auto; }
     .routes .asker { grid-column: 1 / -1; justify-self: start; }
     .routes .boss { margin-left: 0; }
     .routes .boss::before { right: auto; left: 50%; bottom: 100%; width: 0; height: 120px; border-top: 0; border-left: 2px solid var(--line-strong); z-index: 0; }
     .routes .asker { position: relative; z-index: 1; }
     .routes { isolation: isolate; overflow: clip; }
     .roles article { grid-template-columns: 1fr; }
-    .flow { grid-template-columns: 1fr; gap: 14px; }
+    .flow { grid-auto-flow: row; gap: 14px; }
     .flow li + li::before { right: auto; left: 22px; top: -14px; width: 0; height: 14px; border-top: 0; border-left: 2px solid var(--line-strong); }
     .turn { padding: 18px; }
     .trace { grid-template-columns: 1fr; gap: 2px; }

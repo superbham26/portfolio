@@ -10,7 +10,7 @@ Personal portfolio of a Forward Deployed Engineer building production agentic AI
 
 - **A working digital twin.** The hero is a toy alumina calciner. Set what matters (production, quality, energy) and a particle swarm searches for the best operating point, live. The coefficients are invented; there is no plant data in this repo.
 - **A miniature supervisor agent.** It scores a question against keyword rules, routes it to one of three tools (BM25 search over the page, a small query engine over projects and roles, or the twin), remembers the last turn, and shows its working. No language model and no network calls.
-- **Eight projects**, each with its own link, such as [`#digital-twin`](https://superbham26.github.io/portfolio/#digital-twin).
+- **Nine projects**, each with its own link, such as [`#digital-twin`](https://superbham26.github.io/portfolio/#digital-twin).
 - **One colour rule**, borrowed from control rooms: the screen stays grey, and orange is reserved for live values and results.
 
 It follows the system's light or dark theme, respects reduced motion and increased contrast, works by keyboard, and prints cleanly. Everything except the two demos works without JavaScript.

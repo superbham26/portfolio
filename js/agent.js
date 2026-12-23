@@ -18,7 +18,8 @@ const ALIASES = [
     [/\b(text|nl|natural language)[- ]?(to|2)[- ]?sql\b/i, "nl2sql"], [/\b(ai )?agents?\b|\bagentic\b/i, "agent"], [/\bforecast(s|ing)?\b/i, "forecast"],
     [/\b(insurance|claims?|fraud)\b/i, "claims"], [/\boptimi[sz](e|ation|ing)\b/i, "optimization"], [/\bdigital twins?\b/i, "digital twin"],
     [/\bwhere\b.*\b(based|live|located)\b|\blocation\b/i, "location"], [/\b(won|win|winner)\b/i, "winner"],
-    [/\b(trading|quant|stocks?|equit(y|ies))\b/i, "trading"], [/\b(manufactur\w*|factor(y|ies)|industrial|industry)\b/i, "plant"],
+    [/\b(trading|quant|stocks?|equit(y|ies))\b/i, "trading"], [/\b(hemm|earth.?mov\w*|fleet|predictive maintenance|maintenance|mining)\b/i, "maintenance"], [/\bstakeholders?\b/i, "adoption"], [/\b(rca|root.cause\w*)\b/i, "rca"],
+    [/\b(manufactur\w*|factor(y|ies)|industrial|industry)\b/i, "plant"],
 ];
 const TOOLS = ["RAG", "LightGBM", "XGBoost", "DoubleML", "LangGraph", "LangChain", "Databricks", "Streamlit", "React", "SQL", "Genie", "Lakebase", "Vector Search", "Python", "PySpark"];
 function topic(q) {
@@ -50,9 +51,9 @@ function readPage() {
         return { title, org, start, end: end || thisMonth, current: !end, months: monthIndex(end || thisMonth) - monthIndex(start) + 1, hash: "#experience" };
     });
     document.querySelectorAll(".skills div").forEach(el => add(el.querySelector("dd"), `Skills: ${clean(el.querySelector("dt"))}`, "#skills", clean(el.querySelector("dt"))));
-    add(document.querySelector(".edu div"), "Education", "#education", "education degree university college study studied graduate gpa cgpa school");
-    const awards = document.querySelector(".edu ul");
-    add(awards, "Certifications and awards", "#education", "certification certified certificate award achievement", [...awards.children].map(clean).join("; "));
+    add(document.querySelector("#education .pair-body"), "Education", "#education", "education degree university college study studied graduate gpa cgpa school");
+    const awards = document.querySelector("#achievements ul");
+    add(awards, "Achievements", "#achievements", "certification certified certificate award achievement", [...awards.children].map(clean).join("; "));
     add(document.querySelector("#contactText"), "Contact", "#contact", "hire hiring available availability job role contact email reach location located live city relocate open");
     tables = { projects, roles };
 }
@@ -64,7 +65,7 @@ function search(q) {
         return { call: 'read("Introduction")', answer: list([[intro.text, intro.source, intro.hash]]) };
     }
     if (PEOPLE.test(q)) {
-        const found = lookup("stakeholder owner led");
+        const found = lookup("owned adoption, operator to CEO");
         return { call: found.call, answer: [para("This page doesn't mention managing people. The closest it gets:"), ...[found.answer].flat()] };
     }
     return lookup(q);

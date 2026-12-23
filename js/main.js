@@ -98,11 +98,3 @@ const front = runs.filter(p => !runs.some(q => q !== p && q.x >= p.x && q.y <= p
 art.innerHTML = runs.map(p => `<circle class="dot" cx="${p.x}" cy="${p.y}" r="3.5"/>`).join("")
     + `<path class="hot-line" d="M${front.map(p => `${p.x} ${p.y}`).join("L")}"/>`
     + front.map(p => `<circle class="hot-dot" cx="${p.x}" cy="${p.y}" r="5.5"/>`).join("");
-
-/* ---------- Contact ---------- */
-$("copyEmail").addEventListener("click", async e => {
-    const button = e.currentTarget, address = $("email").href.replace("mailto:", "");
-    try { await navigator.clipboard.writeText(address); button.textContent = "Copied"; }
-    catch { button.textContent = address; return; }
-    setTimeout(() => { button.textContent = "Copy address"; }, 1800);
-});
