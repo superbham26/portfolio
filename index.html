@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-<title>Shubham Jain — Forward Deployed Engineer</title>
+<meta name="theme-color" content="#dfe3e3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161a1b" media="(prefers-color-scheme: dark)">
+<title>Shubham Jain, Forward Deployed Engineer</title>
 <meta name="description" content="Shubham Jain, Forward Deployed Engineer building production agentic AI and prescriptive ML for heavy manufacturing: supervisor-agent systems, digital twins, and forecasting with optimization.">
 <link rel="canonical" href="https://superbham26.github.io/portfolio/">
 
@@ -14,15 +14,15 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://superbham26.github.io/portfolio/">
 <meta property="og:site_name" content="Shubham Jain">
-<meta property="og:title" content="Shubham Jain — Forward Deployed Engineer">
+<meta property="og:title" content="Shubham Jain, Forward Deployed Engineer">
 <meta property="og:description" content="Production agentic AI and prescriptive ML for heavy manufacturing, built on the plant floor with operators.">
 <meta property="og:image" content="https://superbham26.github.io/portfolio/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Shubham Jain, Forward Deployed Engineer: builds systems people use every day.">
+<meta property="og:image:alt" content="Shubham Jain, Forward Deployed Engineer. Builds systems people use every day. Beside the text, a contour map glows orange where a particle swarm has found the best operating point.">
 <meta name="twitter:card" content="summary_large_image">
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='44' font-family='Arial Black,Arial,sans-serif' font-weight='900' font-size='30' text-anchor='middle' fill='%23ffffff'%3ESJ%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 
 <script type="application/ld+json">
@@ -33,319 +33,372 @@
     "jobTitle": "Forward Deployed Engineer",
     "url": "https://superbham26.github.io/portfolio/",
     "image": "https://superbham26.github.io/portfolio/assets/og-image.png",
-    "sameAs": ["https://www.linkedin.com/in/shubham-jain26"],
+    "sameAs": ["https://www.linkedin.com/in/shubham-jain26", "https://github.com/superbham26"],
     "worksFor": { "@type": "Organization", "name": "Aditya Birla Management Corporation" },
     "alumniOf": { "@type": "CollegeOrUniversity", "name": "Plaksha University" },
     "knowsAbout": ["Agentic AI", "Retrieval-augmented generation", "Forecasting", "Optimization", "Digital twins", "Databricks"]
 }
 </script>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/styles.css">
 <script src="js/init.js"></script>
+<script type="module" src="js/main.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="nav">
-    <div class="nav-inner">
-        <a class="brand" href="#top" id="brand">SJ</a>
-        <nav aria-label="Primary">
-            <ul id="navLinks">
-                <li><a href="#work">Work</a></li>
-                <li><a href="#about">Experience</a></li>
-                <li><a href="#stack">Stack</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
-        <div class="nav-actions">
-            <button class="icon-btn" id="themeToggle" type="button">◐</button>
-            <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">☰</button>
-        </div>
-    </div>
+    <a class="brand" href="#top">Shubham Jain</a>
+    <nav aria-label="Primary" id="menu" popover>
+        <a href="#work">Work</a>
+        <a class="needs-js" href="#ask">Ask</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+    </nav>
+    <button class="icon-btn needs-js" id="themeToggle" type="button" aria-label="Switch theme">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg>
+    </button>
+    <button class="menu-btn" type="button" popovertarget="menu">Menu</button>
 </header>
 
 <main id="main">
-    <!-- Story intro -->
     <section class="hero" id="top">
-        <div class="wrap">
-            <p class="eyebrow" id="heroEyebrow">Shubham Jain · Forward Deployed Engineer</p>
-            <h1 class="reveal">Builds systems<br>people use every day.</h1>
-            <p class="tagline reveal" id="heroTagline">Agentic AI &amp; prescriptive ML for manufacturing.</p>
-            <p class="pitch reveal" id="heroPitch">I embed with plant operators, scope the problem on the ground, and ship what they end up using every day: supervisor-agent systems with RAG and memory, multi-horizon forecasting with optimization, and conversational data apps running inside a legacy alumina plant.</p>
-            <div class="actions center reveal">
+        <canvas id="field" aria-hidden="true"></canvas>
+        <div class="hero-text">
+            <h1>Builds systems people use every&nbsp;day.</h1>
+            <p>I'm a Forward Deployed Engineer at Aditya Birla, building agentic AI and prescriptive ML for heavy manufacturing. I got a digital twin into <b>daily</b> use by plant operators, and its supervisor agent adds <b>400&nbsp;hours a year</b> of first-time-right production.</p>
+            <div class="actions">
                 <a class="btn" href="#contact">Let's talk</a>
-                <a class="link" id="cvLink" href="resume.pdf" download="Shubham_Jain_Resume.pdf">Download CV ›</a>
+                <a class="link" href="resume.pdf" download="Shubham_Jain_Resume.pdf">Download résumé</a>
+            </div>
+        </div>
+        <div class="plot needs-js" id="plot">
+            <button class="handle" id="handle" type="button" aria-describedby="handleHelp"><span>You are here</span></button>
+            <p class="sr-only" id="handleHelp">Use the arrow keys to move. Left and right change temperature, up and down change feed rate.</p>
+        </div>
+    </section>
+
+    <section class="console needs-js" id="twin" aria-labelledby="twinTitle">
+        <div class="console-goal">
+            <h2 id="twinTitle">This is a small digital twin. Run it.</h2>
+            <p>Choose what matters most. A particle swarm searches a simulated alumina calciner for the best way to run it.</p>
+        </div>
+        <div class="sliders">
+            <label for="wProduction">Production</label><input type="range" id="wProduction" min="5" max="100" value="50">
+            <label for="wQuality">Quality</label><input type="range" id="wQuality" min="5" max="100" value="50">
+            <label for="wEnergy">Low energy</label><input type="range" id="wEnergy" min="5" max="100" value="50">
+        </div>
+        <table class="readout">
+            <thead><tr><td></td><th scope="col">You</th><th scope="col" class="hot">Best</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">Temperature</th><td data-now="t"></td><td data-best="t"></td></tr>
+                <tr><th scope="row">Feed rate</th><td data-now="f"></td><td data-best="f"></td></tr>
+                                <tr><th scope="row">First-time-right</th><td data-now="ftr"></td><td data-best="ftr"></td></tr>
+                <tr><th scope="row">Output</th><td data-now="output"></td><td data-best="output"></td></tr>
+                <tr><th scope="row">Energy</th><td data-now="energy"></td><td data-best="energy"></td></tr>
+            </tbody>
+        </table>
+        <div class="advice">
+            <p id="advice" aria-live="polite"></p>
+            <button class="btn" id="apply" type="button">Apply it</button>
+            <p class="note">A toy model with invented numbers. No plant data here.</p>
+        </div>
+    </section>
+
+    <section class="section" id="work">
+        <h2 class="title">Work</h2>
+        <h3 class="sub">Inside a legacy alumina plant</h3>
+        <div class="plant">
+            <a class="panel wide" href="#supervisor-agent" data-sheet>
+                <div class="art routes" aria-hidden="true">
+                    <span class="node asker">Plant question</span>
+                    <span class="node boss">Supervisor</span>
+                    <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 50C50 50 50 10 100 10"/><path d="M0 50C50 50 50 30 100 30"/><path class="live" d="M0 50H100"/><path d="M0 50C50 50 50 70 100 70"/><path d="M0 50C50 50 50 90 100 90"/></svg>
+                    <span class="tools"><span class="node">Simulation</span><span class="node">RAG</span><span class="node live">RCA agent</span><span class="node">Genie Space</span><span class="node">Model endpoint</span></span>
+                    <span class="node memory">Session and long-term memory</span>
+                </div>
+                <h4>Supervisor-Agent AI System</h4>
+                <p>One agent that routes every plant question to the right tool, and remembers the answer.</p>
+                <p class="result"><b>+400</b> hours a year of first-time-right production</p>
+            </a>
+            <a class="panel" href="#digital-twin" data-sheet>
+                <svg class="art" viewBox="0 0 400 220" aria-hidden="true" id="frontArt"></svg>
+                <h4>Calcination Digital Twin</h4>
+                <p>A virtual calciner that tries every trade-off first, so the real plant doesn't have to.</p>
+                <p class="result"><b>Daily</b> use by plant operators</p>
+            </a>
+            <a class="panel" href="#plant-data-app" data-sheet>
+                <div class="art chat" aria-hidden="true">
+                    <span class="q">Which line drifted off spec last night?</span>
+                    <span class="a"><i style="--w:86%"></i><i style="--w:64%"></i></span>
+                    <span class="kpi"><em>FTR</em><i style="--w:78%"></i><em>Throughput</em><i style="--w:56%"></i></span>
+                </div>
+                <h4>Conversational Plant Data App</h4>
+                <p>Operators ask in plain English; leadership gets its own view.</p>
+                <p class="result">Prescriptions, alerting and data-quality pages built in</p>
+            </a>
+            <a class="panel wide" href="#ssa-engine" data-sheet>
+                <svg class="art" viewBox="0 0 640 200" aria-hidden="true">
+                    <rect class="spec" y="112" width="640" height="76"/>
+                    <path class="band" d="M330 146C410 126 490 62 640 12V178C540 160 430 158 330 146Z"/>
+                    <path class="hist" d="M0 172L28 156L56 180L84 146L112 163L140 130L168 156L196 139L224 168L252 143L280 126L308 152L330 146"/>
+                    <path class="fore" d="M330 146C430 138 520 102 634 70"/>
+                    <path class="hot-line" d="M330 146C430 150 520 152 634 150"/>
+                    <circle class="hot-dot" cx="330" cy="146" r="6"/>
+                </svg>
+                <ul class="key" aria-hidden="true"><li class="k-spec">Target range</li><li class="k-fore">Forecast</li><li class="k-hot">With the prescription</li></ul>
+                <h4>SSA Forecast &amp; Prescribe Engine</h4>
+                <p>Forecasts, evolutionary search and causal ML, with a prescription-vs-actual scorecard.</p>
+                <p class="result">Built to raise first-time-right rates</p>
+            </a>
+        </div>
+        <p class="note">First-time-right means product that meets spec on the first pass. Drawings are schematic and show no plant data.</p>
+
+        <h3 class="sub">Everywhere else</h3>
+        <ul class="rows">
+            <li><a href="#claims-engine" data-sheet><h4>AI Claims Engine</h4><p>Flags suspicious insurance claims before an investigator has to dig.</p><p class="result"><b>40%</b> less manual processing time</p></a></li>
+            <li><a href="#disease-hotspots" data-sheet><h4>Disease Hotspot Forecasting</h4><p>Multi-week risk forecasts that spot disease hotspots early.</p><p class="result"><b>₹5M+</b> business value generated</p></a></li>
+            <li><a href="#fleet-health" data-sheet><h4>Agentic Fleet Health Monitoring</h4><p>Ranks heavy earth-moving machines by urgency every day, explains the likely cause and drafts a work order.</p><p class="result"><b>2nd</b> AI GDNA Hackathon 2.0</p></a></li>
+            <li><a href="#nl2sql-agent" data-sheet><h4>NL2SQL Agent</h4><p>Business teams query data conversationally, without SQL.</p><p class="result"><b>1st</b> GDNA Hackathon 2026</p></a></li>
+            <li><a href="#quant-platform" data-sheet><h4>Quant Trading Platform</h4><p>Momentum strategies across 1,100+ equities.</p><p class="result">+15% against the NIFTY50, from a 2023 internship</p></a></li>
+        </ul>
+    </section>
+
+    <section class="section ask needs-js" id="ask" aria-labelledby="askTitle">
+        <div class="ask-intro">
+            <h2 class="title" id="askTitle">Ask</h2>
+            <p>A miniature of the supervisor agent. It decides what kind of question you asked, hands it to one of three tools, and shows its working.</p>
+            <p class="note">There is no language model behind this. Keyword rules, a search index and the twin above all run in your browser, and nothing you type leaves it.</p>
+        </div>
+        <div class="ask-main">
+            <form id="askForm" autocomplete="off">
+                <label class="sr-only" for="askInput">Your question</label>
+                <input id="askInput" type="text" maxlength="160" placeholder="A project, a skill, the calciner…" enterkeyhint="send">
+                <button class="btn" type="submit">Ask</button>
+            </form>
+            <div class="suggest" id="suggest" role="group" aria-label="Example questions">
+                <button type="button">What do you do?</button>
+                <button type="button">How many years of experience do you have?</button>
+                <button type="button">Which projects used RAG?</button>
+                <button type="button">What happens at 1050 °C and 120 t/h?</button>
+            </div>
+            <div class="log" id="log" aria-live="polite"></div>
+        </div>
+    </section>
+
+    <section class="section" id="experience">
+        <h2 class="title">Experience</h2>
+        <div class="org">
+            <header>
+                <h3>Aditya Birla Management Corporation</h3>
+                <p>Group Data &amp; Analytics, Bengaluru</p>
+            </header>
+            <div class="roles">
+                <article data-role>
+                    <h4>Forward Deployed Engineer</h4>
+                    <p class="when"><time datetime="2026-01">Jan 2026</time> – Present</p>
+                    <ul>
+                        <li>Created and deployed the agentic architecture for a calcination digital twin: a supervisor agent with intent classification and tool routing across simulation, RAG (Databricks Vector Search), RCA agents, Genie Spaces and model endpoints, with session and long-term memory on Lakebase. It replaced manual analyst intervention in plant decision workflows and adds 400 hours a year of first-time-right production.</li>
+                        <li>Got the twin into daily operator use by spending weeks on the floor of a legacy alumina plant to scope the problem, then leading its analytics layer end to end: high-frequency sensor data, ML models and simulation-based optimization across production, quality and energy.</li>
+                        <li>Shipped a Databricks App (Streamlit/React) for conversational queries of process data, with role-based operator and leadership views, a KPI hierarchy (FTR, throughput), optimization prescriptions, alerting and data-quality pages.</li>
+                        <li>Sole owner of the stakeholder chain from plant operator to CEO: turned operator problems into build specs, reported results and shortfalls to leadership, and owned adoption after go-live.</li>
+                    </ul>
+                </article>
+                <article data-role>
+                    <h4>Management Trainee, Data Scientist</h4>
+                    <p class="when"><time datetime="2025-07">Jul 2025</time> – <time datetime="2026-01">Jan 2026</time></p>
+                    <ul>
+                        <li>Built a multi-horizon forecasting and prescriptive optimization engine for SSA in calcination (LightGBM + GA/PSO + DoubleML) with prescription-vs-actual tracking.</li>
+                        <li>Shipped an LLM-SLM-XGBoost hybrid for claims fraud detection: 18% accuracy uplift, 40% less manual processing time.</li>
+                        <li>Built a spatiotemporal disease-hotspot model delivering multi-week risk forecasts worth ₹5M+ in business value.</li>
+                    </ul>
+                </article>
+                <article data-role>
+                    <h4>Data &amp; Analytics Trainee</h4>
+                    <p class="when"><time datetime="2025-01">Jan 2025</time> – <time datetime="2025-06">Jun 2025</time></p>
+                    <ul>
+                        <li>Fine-tuned a small language model on plant terminology for low-latency, domain-specific operations queries.</li>
+                        <li>Built an OPC UA connector streaming live sensor data from 4+ lines into PostgreSQL via Databricks/PySpark, with CI on Azure DevOps.</li>
+                    </ul>
+                </article>
+            </div>
+        </div>
+        <div class="org">
+            <header>
+                <h3>Fractal Analytics</h3>
+                <p>Bengaluru</p>
+            </header>
+            <div class="roles">
+                <article data-role>
+                    <h4>Business Analyst Intern</h4>
+                    <p class="when"><time datetime="2024-05">May 2024</time> – <time datetime="2024-07">Jul 2024</time></p>
+                    <ul>
+                        <li>Translated B2B campaign data into predictive and clustering models with client stakeholders, driving a 10% lift in lead conversion for a high-value cohort.</li>
+                        <li>Designed and ran A/B tests to isolate high-impact customer segments across multiple touchpoints.</li>
+                    </ul>
+                </article>
+            </div>
+        </div>
+        <div class="org">
+            <header>
+                <h3>Subhkam Ventures</h3>
+                <p>Mumbai</p>
+            </header>
+            <div class="roles">
+                <article data-role>
+                    <h4>Quant Analyst Intern</h4>
+                    <p class="when"><time datetime="2023-06">Jun 2023</time> – <time datetime="2023-07">Jul 2023</time></p>
+                    <ul>
+                        <li>Formulated quantitative strategies using moving averages and momentum indicators, achieving 15% outperformance against NIFTY50.</li>
+                        <li>Deployed optimization models that raised returns by 25% on a diversified portfolio of 1,100+ cash stocks.</li>
+                    </ul>
+                </article>
             </div>
         </div>
     </section>
 
-    <section id="work">
-        <div class="wrap section-head">
-            <h2 class="section-title reveal">Selected work.</h2>
-            <p class="section-sub reveal">Systems shipped to production, measured by what changed on the ground.</p>
-            <div class="work-index reveal">
-                <article class="tile openable index-card g1">
-                    <p class="kicker">Agentic AI</p>
-                    <h3>Supervisor-Agent AI System</h3>
-                    <div class="grow"><div class="fig g1"><span aria-hidden="true" data-count="400" data-pre="+" data-suf="">+400</span><span class="sr-only">+400</span></div><p class="fig-label">hours/year of first-time-right production</p></div>
-                    <button class="tile-open" type="button" data-open="project:0" aria-label="Open details: Supervisor-Agent AI System" aria-haspopup="dialog">+</button>
-                </article>
-                <article class="tile openable index-card g2">
-                    <p class="kicker">Simulation &amp; optimization</p>
-                    <h3>Calcination Digital Twin</h3>
-                    <div class="grow"><div class="fig g2">Daily</div><p class="fig-label">used by plant operators</p></div>
-                    <button class="tile-open" type="button" data-open="project:1" aria-label="Open details: Calcination Digital Twin" aria-haspopup="dialog">+</button>
-                </article>
-                <article class="tile openable index-card g3">
-                    <p class="kicker">Fraud detection</p>
-                    <h3>AI Claims Engine</h3>
-                    <div class="grow"><div class="fig g3"><span aria-hidden="true" data-count="40" data-pre="" data-suf="%">40%</span><span class="sr-only">40%</span></div><p class="fig-label">less manual processing · 18% accuracy uplift</p></div>
-                    <button class="tile-open" type="button" data-open="project:2" aria-label="Open details: AI Claims Engine" aria-haspopup="dialog">+</button>
-                </article>
-                <article class="tile openable index-card g4">
-                    <p class="kicker">Spatiotemporal ML</p>
-                    <h3>Disease Hotspot Forecasting</h3>
-                    <div class="grow"><div class="fig g4"><span aria-hidden="true" data-count="5" data-pre="₹" data-suf="M+">₹5M+</span><span class="sr-only">₹5M+</span></div><p class="fig-label">business value generated</p></div>
-                    <button class="tile-open" type="button" data-open="project:3" aria-label="Open details: Disease Hotspot Forecasting" aria-haspopup="dialog">+</button>
-                </article>
-            </div>
-        </div>
+    <section class="section" id="skills">
+        <h2 class="title">Skills</h2>
+        <dl class="skills">
+            <div><dt>GenAI and agents</dt><dd>Supervisor and multi-agent orchestration, intent classification and tool routing, RAG, Databricks Genie Spaces, session and long-term memory (Lakebase), SLM fine-tuning, prompt engineering, LLM evaluation, LangChain, LangGraph, semantic search</dd></div>
+            <div><dt>Machine learning</dt><dd>Multi-horizon forecasting, LightGBM, XGBoost, spatiotemporal modeling, feature engineering, causal inference (DoubleML), SHAP, A/B testing, MLflow, champion/challenger</dd></div>
+            <div><dt>Optimization and simulation</dt><dd>Genetic algorithms, particle swarm optimization, prescriptive analytics, digital twins, constraint optimization</dd></div>
+            <div><dt>Languages and data</dt><dd>Python, Pandas, NumPy, Scikit-learn, PyTorch, SQL, PySpark, PostgreSQL, OPC UA</dd></div>
+            <div><dt>Platforms and delivery</dt><dd>Databricks, Databricks Apps (Streamlit/React), Azure DevOps, Git, AWS, Power BI</dd></div>
+        </dl>
     </section>
 
-    <!-- Bento body -->
-    <section id="about" aria-labelledby="aboutTitle">
-        <div class="wrap section-head">
-            <h2 class="section-title reveal" id="aboutTitle">At a glance.</h2>
-            <p class="section-sub reveal">More projects, where I've worked, and what I work with. Tap any tile for details.</p>
-        </div>
-        <div class="bento" id="bento">
-                <article class="tile openable reveal">
-                    <p class="kicker">Databricks App</p>
-                    <h3>Conversational Plant Data App</h3>
-                    <div class="grow"><div class="fig g2">Self-serve</div><p class="fig-label">process data, operator to leadership</p></div>
-                    <button class="tile-open" type="button" data-open="project:4" aria-label="Open details: Conversational Plant Data App" aria-haspopup="dialog">+</button>
-                </article>
-                <article class="tile openable reveal">
-                    <p class="kicker">Forecasting &amp; optimization</p>
-                    <h3>SSA Forecast &amp; Prescribe Engine</h3>
-                    <div class="grow"><div class="fig g1">↑ FTR</div><p class="fig-label">raised first-time-right rates</p></div>
-                    <button class="tile-open" type="button" data-open="project:5" aria-label="Open details: SSA Forecast &amp; Prescribe Engine" aria-haspopup="dialog">+</button>
-                </article>
-            <article class="tile openable xp w2 h2 reveal">
-                <p class="kicker">Experience</p>
-                <h3>Embedded where the work happens.</h3>
-                <div class="path" aria-label="Career path"><span>Trainee</span><i aria-hidden='true'>→</i><span>Data Scientist</span><i aria-hidden='true'>→</i><span>FDE</span></div>
-                <ul class="xp-list grow">
-                    <li><div><b>Aditya Birla Management Corporation</b><span>Forward Deployed Engineer</span></div><span>Jan 2025 – Present</span></li><li><div><b>Fractal Analytics</b><span>Business Analyst Intern</span></div><span>May 2024 – Jul 2024</span></li><li><div><b>Subhkam Ventures</b><span>Quant Analyst Intern</span></div><span>Jun 2023 – Jul 2023</span></li>
-                </ul>
-                <button class="tile-open" type="button" data-open="experience" aria-label="Open full experience timeline" aria-haspopup="dialog">+</button>
-            </article>
-                <article class="tile openable reveal">
-                    <p class="kicker">Agentic AI</p>
-                    <h3>NL2SQL Agent</h3>
-                    <div class="grow"><div class="fig g4">1st</div><p class="fig-label">GDNA Hackathon 2026 winner</p></div>
-                    <button class="tile-open" type="button" data-open="project:6" aria-label="Open details: NL2SQL Agent" aria-haspopup="dialog">+</button>
-                </article>
-                <article class="tile openable reveal">
-                    <p class="kicker">Quant research</p>
-                    <h3>Quant Trading Platform</h3>
-                    <div class="grow"><div class="fig g3"><span aria-hidden="true" data-count="15" data-pre="+" data-suf="%">+15%</span><span class="sr-only">+15%</span></div><p class="fig-label">vs NIFTY50 · 25% return improvement</p></div>
-                    <button class="tile-open" type="button" data-open="project:7" aria-label="Open details: Quant Trading Platform" aria-haspopup="dialog">+</button>
-                </article>
-            <article class="tile openable w2 reveal" id="stack">
-                <p class="kicker">Stack</p>
-                <h3>Agents, forecasting and optimization, shipped on Databricks.</h3>
-                <div class="chips"><span class="chip">Multi-Agent Orchestration</span><span class="chip">RAG</span><span class="chip">LangGraph</span><span class="chip">LightGBM</span><span class="chip">XGBoost</span><span class="chip">DoubleML</span><span class="chip">GA / PSO</span><span class="chip">Digital Twins</span><span class="chip">Python</span><span class="chip">PySpark</span><span class="chip">Databricks</span><span class="chip">Azure DevOps</span></div>
-                <button class="tile-open" type="button" data-open="skills" aria-label="Open full tech stack" aria-haspopup="dialog">+</button>
-            </article>
-            <article class="tile edu reveal">
-                <p class="kicker">Education · 2021 – 2025</p>
+    <div class="section pair">
+        <section id="education">
+            <h2 class="title">Education</h2>
+            <div class="pair-body">
                 <h3>B.Tech, Data Science, Economics &amp; Business</h3>
-                <p class="muted">Plaksha University</p>
-                <div class="grow fig g2">9.0<span class="unit"> / 10 CGPA</span></div>
-            </article>
-            <article class="tile reveal">
-                <p class="kicker">Certifications</p>
-                <ul class="certs"><li>Databricks GenAI Engineer Associate (2026)</li><li>Databricks ML Associate</li><li>GDNA Hackathon 2026 Winner</li><li>VMart Scholarship — Top 1%</li><li>Toastmasters Speechcrafter (2025)</li></ul>
-            </article>
-            <section class="tile contact on-dark w4 reveal" id="contact" aria-labelledby="contactTitle">
-                <div>
-                    <p class="status">Open to opportunities</p>
-                    <h2 id="contactTitle">Let's build something real.</h2>
-                    <p>Interested in roles where I can solve complex business challenges and create measurable impact.</p>
-                </div>
-                <div class="actions">
-                    <a class="btn" href="mailto:shubhamajay2@gmail.com">Email me</a>
-                    <a class="link" href="https://www.linkedin.com/in/shubham-jain26" target="_blank" rel="noopener noreferrer">LinkedIn ›</a>
-                    <a class="link" href="resume.pdf" download="Shubham_Jain_Resume.pdf">Résumé ›</a>
-                </div>
-            </section>
+                <p>Plaksha University, 2021 – 2025</p>
+                <p>CGPA 9.0 out of 10</p>
+            </div>
+        </section>
+        <section id="achievements">
+            <h2 class="title">Achievements</h2>
+            <ul class="pair-body">
+                <li>Winner, GDNA Hackathon 2026, for the <a href="#nl2sql-agent" data-sheet>NL2SQL agent</a></li>
+                <li>Runner-up, AI GDNA Hackathon 2.0, for <a href="#fleet-health" data-sheet>agentic fleet health monitoring</a></li>
+                <li>Databricks Generative AI Engineer Associate (2026)</li>
+                <li>Databricks ML Associate</li>
+                <li>VMart Scholarship, top 1% of cohort</li>
+                <li>Toastmasters Speechcrafter (2025)</li>
+            </ul>
+        </section>
+    </div>
+
+    <section class="contact" id="contact">
+        <h2>Let's build something&nbsp;real.</h2>
+        <div>
+            <p id="contactText">I'm open to opportunities, and based in Bengaluru. If you have a problem that starts on the ground and has to end in production, I'd like to hear about it.</p>
+            <div class="actions">
+                <a class="btn" id="email" href="mailto:shubhamajay2@gmail.com">Email me</a>
+                <a class="link" href="https://www.linkedin.com/in/shubham-jain26" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a class="link" href="resume.pdf" download="Shubham_Jain_Resume.pdf">Résumé</a>
+            </div>
         </div>
     </section>
-    <!-- Detail content: shown in the sheet with JS, listed in full without it -->
-    <section class="details wrap" aria-label="Details">
-        <article class="sheet-body" data-detail="project:0">
-            <p class="kicker">Agentic AI</p>
+
+    <!-- Project details. With JS each opens in the sheet; without it they are listed here and the links above jump to them. -->
+    <section class="details section" id="details" aria-label="Project details">
+        <article id="supervisor-agent" data-area="Agentic AI" data-result="+400 hours/year of first-time-right production">
             <h2>Supervisor-Agent AI System</h2>
-            <div class="fig g1"><span aria-hidden="true" data-count="400" data-pre="+" data-suf="">+400</span><span class="sr-only">+400</span></div>
-            <p class="fig-label">hours/year of first-time-right production</p>
             <p class="lead">One agent that routes every plant question to the right tool, and remembers the answer.</p>
-            <div class="sheet-section"><p>Supervisor-agent architecture with intent classification and tool routing across RAG (Databricks Vector Search), Genie Spaces, and model endpoints, backed by session and long-term memory on Lakebase. Replaced manual analyst intervention in plant decision workflows.</p></div>
+            <p class="result"><b>+400</b> hours a year of first-time-right production</p>
+            <ol class="flow"><li>Plant question</li><li>Intent classification</li><li>Simulation, RAG, RCA agent, Genie Space or model endpoint</li><li>Answer, kept in memory</li></ol>
+            <p class="body">The agentic architecture for the calcination digital twin. A supervisor agent classifies intent and routes across simulation, RAG (Databricks Vector Search), root-cause-analysis (RCA) agents, Genie Spaces and model endpoints, backed by session and long-term memory on Lakebase. Replaced manual analyst intervention in plant decision workflows.</p>
             <p class="plain">A middle manager for AI agents, except it actually delegates well. Analysts got their afternoons back.</p>
-            <div class="chips"><span class="chip">RAG</span><span class="chip">Vector Search</span><span class="chip">Genie Spaces</span><span class="chip">Lakebase memory</span></div>
+            <p class="tools-used">RAG, Vector Search, RCA agents, Simulation, Genie Spaces, Lakebase memory</p>
+            <p class="try needs-js"><a href="#ask">Try the miniature version</a></p>
         </article>
-        <article class="sheet-body" data-detail="project:1">
-            <p class="kicker">Simulation &amp; optimization</p>
+        <article id="digital-twin" data-area="Simulation and optimization" data-result="Used daily by plant operators">
             <h2>Calcination Digital Twin</h2>
-            <div class="fig g2">Daily</div>
-            <p class="fig-label">used by plant operators</p>
             <p class="lead">A virtual calciner that tries every trade-off first, so the real plant doesn't have to.</p>
-            <div class="sheet-section"><p>Analytics layer of a calcination digital twin, built end to end: high-frequency sensor data fused with ML models for simulation-based optimization across production, quality, and energy trade-offs.</p></div>
+            <p class="result"><b>Daily</b> use by plant operators</p>
+            <ol class="flow"><li>High-frequency sensor data</li><li>ML models</li><li>Simulation</li><li>Production, quality and energy trade-off</li></ol>
+            <p class="body">Analytics layer of a calcination digital twin, built end to end: high-frequency sensor data fused with ML models for simulation-based optimization across production, quality, and energy trade-offs. It got into daily use through weeks spent on the plant floor, turning operator problems into build specs, and ownership of adoption from plant operator to CEO.</p>
             <p class="plain">Moved into an alumina plant for weeks, learned to speak fluent operator, then built the plant a helpful twin.</p>
-            <div class="chips"><span class="chip">Sensor fusion</span><span class="chip">ML models</span><span class="chip">Simulation</span><span class="chip">Multi-objective</span></div>
+            <p class="tools-used">Sensor fusion, ML models, Simulation, Multi-objective optimization</p>
+            <p class="try needs-js"><a href="#top">Try the toy version</a></p>
         </article>
-        <article class="sheet-body" data-detail="project:2">
-            <p class="kicker">Fraud detection</p>
-            <h2>AI Claims Engine</h2>
-            <div class="fig g3"><span aria-hidden="true" data-count="40" data-pre="" data-suf="%">40%</span><span class="sr-only">40%</span></div>
-            <p class="fig-label">less manual processing · 18% accuracy uplift</p>
-            <p class="lead">Flags suspicious insurance claims before an investigator has to dig.</p>
-            <div class="sheet-section"><p>LLM-SLM-XGBoost hybrid for insurance claims fraud detection, designed, trained, and deployed end to end. Language models handle document understanding and feed an XGBoost fraud classifier.</p></div>
-            <p class="plain">Taught AI to read insurance claims like a skeptical detective.</p>
-            <div class="chips"><span class="chip">Fraud detection</span><span class="chip">Document understanding</span><span class="chip">End-to-end deployment</span></div>
-        </article>
-        <article class="sheet-body" data-detail="project:3">
-            <p class="kicker">Spatiotemporal ML</p>
-            <h2>Disease Hotspot Forecasting</h2>
-            <div class="fig g4"><span aria-hidden="true" data-count="5" data-pre="₹" data-suf="M+">₹5M+</span><span class="sr-only">₹5M+</span></div>
-            <p class="fig-label">business value generated</p>
-            <p class="lead">Multi-week risk forecasts that flag outbreaks before they happen.</p>
-            <div class="sheet-section"><p>Spatiotemporal ML model for early disease hotspot detection, built on geospatial and time-series feature engineering, delivering multi-week risk forecasts for proactive underwriting.</p></div>
-            <p class="plain">A crystal ball for disease outbreaks. No magic involved, just spatiotemporal ML.</p>
-            <div class="chips"><span class="chip">Geospatial</span><span class="chip">Time series</span><span class="chip">Feature engineering</span></div>
-        </article>
-        <article class="sheet-body" data-detail="project:4">
-            <p class="kicker">Databricks App</p>
+        <article id="plant-data-app" data-area="Databricks App" data-result="Self-serve process data, operator to leadership">
             <h2>Conversational Plant Data App</h2>
-            <div class="fig g2">Self-serve</div>
-            <p class="fig-label">process data, operator to leadership</p>
             <p class="lead">Operators ask in plain English; leadership gets its own view.</p>
-            <div class="sheet-section"><p>Databricks App (Streamlit/React) for conversational querying of process data, with role-based operator and leadership views, a KPI hierarchy (FTR, throughput), optimization prescriptions, alerting, and data-quality pages.</p></div>
+            <p class="result"><b>Self-serve</b> process data, operator to leadership</p>
+            <ol class="flow"><li>Process data</li><li>Plain-English question</li><li>Operator or leadership view</li><li>Prescriptions and alerts</li></ol>
+            <p class="body">Databricks App (Streamlit/React) for conversational querying of process data, with role-based operator and leadership views, a KPI hierarchy (FTR, throughput), optimization prescriptions, alerting, and data-quality pages.</p>
             <p class="plain">Plant data, but you can just talk to it. Nobody has to pretend they understand the other's dashboard anymore.</p>
-            <div class="chips"><span class="chip">Databricks Apps</span><span class="chip">Streamlit</span><span class="chip">React</span><span class="chip">KPI hierarchy</span></div>
+            <p class="tools-used">Databricks Apps, Streamlit, React, KPI hierarchy</p>
         </article>
-        <article class="sheet-body" data-detail="project:5">
-            <p class="kicker">Forecasting &amp; optimization</p>
+        <article id="ssa-engine" data-area="Forecasting and optimization" data-result="Built to raise first-time-right rates">
             <h2>SSA Forecast &amp; Prescribe Engine</h2>
-            <div class="fig g1">↑ FTR</div>
-            <p class="fig-label">raised first-time-right rates</p>
             <p class="lead">Forecasts, evolutionary search and causal ML, with a prescription-vs-actual scorecard.</p>
-            <div class="sheet-section"><p>Multi-horizon forecasting and prescriptive optimization for Specific Surface Area (SSA) in calcination: LightGBM forecasts paired with GA/PSO search and DoubleML causal estimates, with prescription-vs-actual tracking.</p></div>
+            <p class="result">Built to raise first-time-right rates</p>
+            <ol class="flow"><li>LightGBM forecasts</li><li>DoubleML causal estimates</li><li>GA/PSO search</li><li>Prescription, tracked against actual</li></ol>
+            <p class="body">Multi-horizon forecasting and prescriptive optimization for Specific Surface Area (SSA) in calcination: LightGBM forecasts paired with GA/PSO search and DoubleML causal estimates, with prescription-vs-actual tracking.</p>
             <p class="plain">Forecasting, plus a swarm of particles, plus a little Darwinian evolution, with causal ML as the designated adult.</p>
-            <div class="chips"><span class="chip">LightGBM</span><span class="chip">GA / PSO</span><span class="chip">DoubleML</span></div>
+            <p class="tools-used">LightGBM, GA / PSO, DoubleML</p>
         </article>
-        <article class="sheet-body" data-detail="project:6">
-            <p class="kicker">Agentic AI</p>
+        <article id="claims-engine" data-area="Fraud detection" data-result="40% less manual processing, 18% accuracy uplift">
+            <h2>AI Claims Engine</h2>
+            <p class="lead">Flags suspicious insurance claims before an investigator has to dig.</p>
+            <p class="result"><b>40%</b> less manual processing time, with an 18% accuracy uplift</p>
+            <ol class="flow"><li>Claim documents</li><li>LLM and SLM read them</li><li>XGBoost fraud classifier</li><li>Suspicious claims flagged</li></ol>
+            <p class="body">LLM-SLM-XGBoost hybrid for insurance claims fraud detection, designed, trained, and deployed end to end. Language models handle document understanding and feed an XGBoost fraud classifier.</p>
+            <p class="plain">Taught AI to read insurance claims like a skeptical detective.</p>
+            <p class="tools-used">LLM, SLM, XGBoost, Document understanding</p>
+        </article>
+        <article id="disease-hotspots" data-area="Spatiotemporal ML" data-result="₹5M+ business value generated">
+            <h2>Disease Hotspot Forecasting</h2>
+            <p class="lead">Multi-week risk forecasts that spot disease hotspots early.</p>
+            <p class="result"><b>₹5M+</b> business value generated</p>
+            <ol class="flow"><li>Geospatial and time-series data</li><li>Feature engineering</li><li>Spatiotemporal model</li><li>Multi-week risk forecast for underwriting</li></ol>
+            <p class="body">Spatiotemporal ML model for early disease hotspot detection, built on geospatial and time-series feature engineering, delivering multi-week risk forecasts for proactive underwriting.</p>
+            <p class="plain">A crystal ball for disease outbreaks. No magic involved, just spatiotemporal ML.</p>
+            <p class="tools-used">Geospatial data, Time series, Feature engineering</p>
+        </article>
+        <article id="fleet-health" data-area="Agentic AI" data-result="Runner-up, AI GDNA Hackathon 2.0">
+            <h2>Agentic Fleet Health Monitoring</h2>
+            <p class="lead">Tells a maintenance team which machine to look at first, and why.</p>
+            <p class="result"><b>2nd</b> AI GDNA Hackathon 2.0</p>
+            <ol class="flow"><li>Fleet ranked daily by urgency</li><li>Likely cause explained</li><li>Work order drafted</li></ol>
+            <p class="body">Agentic fleet health monitoring and predictive maintenance for heavy earth-moving machinery (HEMM). It ranks the fleet daily by urgency, explains the likely cause and drafts a work order.</p>
+            <p class="tools-used">AI agents</p>
+        </article>
+        <article id="nl2sql-agent" data-area="Agentic AI" data-result="Won the GDNA Hackathon 2026">
             <h2>NL2SQL Agent</h2>
-            <div class="fig g4">1st</div>
-            <p class="fig-label">GDNA Hackathon 2026 winner</p>
             <p class="lead">Business teams query data conversationally, without SQL.</p>
-            <div class="sheet-section"><p>Natural-language-to-SQL agent that lets business teams query data conversationally, without writing SQL or waiting on an analyst.</p></div>
+            <p class="result"><b>1st</b> GDNA Hackathon 2026</p>
+            <ol class="flow"><li>Plain-English question</li><li>LLM agent</li><li>SQL</li><li>Answer</li></ol>
+            <p class="body">Natural-language-to-SQL agent that lets business teams query data conversationally, without writing SQL or waiting on an analyst.</p>
             <p class="plain">SQL is a love language most business teams don't speak. So I built an agent that translates.</p>
-            <div class="chips"><span class="chip">LLM agent</span><span class="chip">SQL</span></div>
+            <p class="tools-used">LLM agent, SQL</p>
         </article>
-        <article class="sheet-body" data-detail="project:7">
-            <p class="kicker">Quant research</p>
+        <article id="quant-platform" data-area="Quant research" data-result="+15% against the NIFTY50, 25% return improvement">
             <h2>Quant Trading Platform</h2>
-            <div class="fig g3"><span aria-hidden="true" data-count="15" data-pre="+" data-suf="%">+15%</span><span class="sr-only">+15%</span></div>
-            <p class="fig-label">vs NIFTY50 · 25% return improvement</p>
             <p class="lead">Momentum strategies across 1,100+ equities.</p>
-            <div class="sheet-section"><p>Proprietary momentum-based trading algorithms with a systematic backtesting framework, plus portfolio optimization and risk management across a large equity universe.</p></div>
+            <p class="result">+15% against the NIFTY50 and a 25% return improvement, from a 2023 internship</p>
+            <ol class="flow"><li>1,100+ equities</li><li>Momentum signals</li><li>Backtesting</li><li>Portfolio optimization and risk</li></ol>
+            <p class="body">Proprietary momentum-based trading algorithms with a systematic backtesting framework, plus portfolio optimization and risk management across a large equity universe.</p>
             <p class="plain">Math beats gut feeling every time.</p>
-            <div class="chips"><span class="chip">Momentum</span><span class="chip">Backtesting</span><span class="chip">Portfolio optimization</span></div>
-        </article>
-        <article class="sheet-body" data-detail="experience">
-            <p class="kicker">Experience</p>
-            <h2>Where I've worked.</h2>
-                <div class="sheet-section">
-                    <h3>Aditya Birla Management Corporation</h3>
-                    <p class="meta">Group Data &amp; Analytics · Bengaluru · Jan 2025 – Present</p>
-                        <div class="role">
-                            <h4>Forward Deployed Engineer <span>· Jan 2026 – Present</span></h4>
-                            <ul><li>Embedded with plant operators for weeks to scope the problem on the ground, then led the analytics layer of a calcination digital twin end to end across production, quality, and energy trade-offs; operators now use it daily.</li><li>Architected and deployed a supervisor-agent system with intent classification and tool routing across RAG, Genie Spaces, and model endpoints, with session and long-term memory on Lakebase; adds 400 hours/year of first-time-right production.</li><li>Shipped a Databricks App for conversational querying of process data with role-based views, a KPI hierarchy, optimization prescriptions, alerting, and data-quality pages.</li><li>Sole owner of the stakeholder chain from plant operator to CEO, including adoption after go-live.</li></ul>
-                        </div>
-                        <div class="role">
-                            <h4>Management Trainee, Data Scientist <span>· Jul 2025 – Jan 2026</span></h4>
-                            <ul><li>Built a multi-horizon forecasting and prescriptive optimization engine for SSA in calcination (LightGBM + GA/PSO + DoubleML) with prescription-vs-actual tracking.</li><li>Shipped an LLM-SLM-XGBoost hybrid for claims fraud detection: 18% accuracy uplift, 40% less manual processing time.</li><li>Built a spatiotemporal disease-hotspot model delivering multi-week risk forecasts worth ₹5M+ in business value.</li></ul>
-                        </div>
-                        <div class="role">
-                            <h4>Data &amp; Analytics Trainee <span>· Jan 2025 – Jun 2025</span></h4>
-                            <ul><li>Fine-tuned a small language model on plant terminology for low-latency, domain-specific operations queries.</li><li>Built an OPC UA connector streaming live sensor data from 4+ lines into PostgreSQL via Databricks/PySpark, with CI on Azure DevOps.</li></ul>
-                        </div>
-                </div>
-                <div class="sheet-section">
-                    <h3>Fractal Analytics</h3>
-                    <p class="meta">Bengaluru · May 2024 – Jul 2024</p>
-                        <div class="role">
-                            <h4>Business Analyst Intern</h4>
-                            <ul><li>Translated B2B campaign data into predictive and clustering models with client stakeholders, driving a 10% lift in lead conversion for a high-value cohort.</li><li>Designed and ran A/B tests to isolate high-impact customer segments across multiple touchpoints.</li></ul>
-                        </div>
-                </div>
-                <div class="sheet-section">
-                    <h3>Subhkam Ventures</h3>
-                    <p class="meta">Mumbai · Jun 2023 – Jul 2023</p>
-                        <div class="role">
-                            <h4>Quant Analyst Intern</h4>
-                            <ul><li>Formulated quantitative strategies using moving averages and momentum indicators, achieving 15% outperformance against NIFTY50.</li><li>Deployed optimization models that raised returns by 25% on a diversified portfolio of 1,100+ cash stocks.</li></ul>
-                        </div>
-                </div>
-        </article>
-        <article class="sheet-body" data-detail="skills">
-            <p class="kicker">Stack</p>
-            <h2>Full tech stack.</h2>
-                <div class="sheet-section">
-                    <h3>GenAI &amp; Agentic AI</h3>
-                    <div class="chips"><span class="chip">Supervisor/Multi-Agent Orchestration</span><span class="chip">Intent Classification &amp; Tool Routing</span><span class="chip">RAG</span><span class="chip">Databricks Genie Spaces</span><span class="chip">Session/Long-Term Memory (Lakebase)</span><span class="chip">SLM Fine-Tuning</span><span class="chip">Prompt Engineering</span><span class="chip">LLM Evaluation</span><span class="chip">LangChain</span><span class="chip">LangGraph</span><span class="chip">Semantic Search</span></div>
-                </div>
-                <div class="sheet-section">
-                    <h3>Machine Learning</h3>
-                    <div class="chips"><span class="chip">Multi-Horizon Forecasting</span><span class="chip">LightGBM</span><span class="chip">XGBoost</span><span class="chip">Spatiotemporal Modeling</span><span class="chip">Feature Engineering</span><span class="chip">Causal Inference (DoubleML)</span><span class="chip">SHAP</span><span class="chip">A/B Testing</span><span class="chip">MLflow</span><span class="chip">Champion/Challenger</span></div>
-                </div>
-                <div class="sheet-section">
-                    <h3>Optimization &amp; Simulation</h3>
-                    <div class="chips"><span class="chip">Genetic Algorithms</span><span class="chip">Particle Swarm Optimization</span><span class="chip">Prescriptive Analytics</span><span class="chip">Digital Twins</span><span class="chip">Constraint Optimization</span></div>
-                </div>
-                <div class="sheet-section">
-                    <h3>Languages &amp; Data</h3>
-                    <div class="chips"><span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">NumPy</span><span class="chip">Scikit-learn</span><span class="chip">PyTorch</span><span class="chip">SQL</span><span class="chip">PySpark</span><span class="chip">PostgreSQL</span><span class="chip">OPC UA</span></div>
-                </div>
-                <div class="sheet-section">
-                    <h3>Platforms &amp; Delivery</h3>
-                    <div class="chips"><span class="chip">Databricks</span><span class="chip">Databricks Apps (Streamlit/React)</span><span class="chip">Azure DevOps</span><span class="chip">Git</span><span class="chip">AWS</span><span class="chip">Power BI</span></div>
-                </div>
+            <p class="tools-used">Momentum, Backtesting, Portfolio optimization</p>
         </article>
     </section>
 </main>
 
 <footer>
-    <div class="wrap">
-        <span>© <span id="year">2026</span> Shubham Jain</span>
-    </div>
+    <p>© <span id="year">2026</span> Shubham Jain</p>
 </footer>
 
 <dialog class="sheet" id="sheet" aria-labelledby="sheetTitle">
-    <div class="sheet-inner">
-        <div class="sheet-head">
-            <span class="grabber" aria-hidden="true"></span>
-            <button class="icon-btn" id="sheetClose" type="button" aria-label="Close">✕</button>
-        </div>
-        <div class="sheet-body" id="sheetBody"></div>
-    </div>
+    <button class="icon-btn" id="sheetClose" type="button" aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 4.5l11 11m0-11l-11 11" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></button>
+    <div id="sheetBody"></div>
+    <div class="sheet-nav"><button class="link" id="sheetPrev" type="button">Previous</button><button class="link" id="sheetNext" type="button">Next</button></div>
 </dialog>
-
-<script src="js/main.js"></script>
 </body>
 </html>

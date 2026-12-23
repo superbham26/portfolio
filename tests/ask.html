@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<title>Ask section tests</title>
+<style>body { font: 15px/1.5 system-ui; margin: 24px; } .fail { color: #b00; font-weight: 600; } iframe { position: absolute; left: -9999px; width: 1200px; height: 800px; }</style>
+<h1 id="summary">Running…</h1>
+<ol id="results"></ol>
+<iframe src="../index.html" title="Page under test"></iframe>
+<script type="module">
+// Serve the repo and open /tests/ask.html. Each line: question, tool it should reach, text the answer must (or, with "!", must not) contain.
+const CASES = [
+    ["What do you do?", "search", "heavy manufacturing"],
+    ["who are you", "search", "Forward Deployed Engineer"],
+    ["tell me about yourself", "search", "heavy manufacturing"],
+    ["manufacturing", "search", "Aditya Birla"],
+    ["How many years of experience do you have?", "table", "at Aditya Birla Management Corporation, plus 2 internships"],
+    ["internship", "table", "Fractal", "!Forward Deployed"],
+    ["What happened in 2024?", "table", "Fractal", "!Subhkam"],
+    ["How long have you been at Aditya Birla?", "table", "so far"],
+    ["What about Fractal?", "table", "3 months"],
+    ["and at 1000?", "twin", "At 1000 °C"],
+    ["What is your current role?", "table", "Forward Deployed Engineer"],
+    ["now what about python?", "table", "Languages and data"],
+    ["Which projects used RAG?", "table", "One project matches"],
+    ["Which projects used Python?", "table", "Languages and data"],
+    ["Which projects used LangGraph?", "table", "GenAI and agents"],
+    ["Which projects used Kubernetes?", "table", "Nothing on this page mentions “kubernetes”"],
+    ["How many projects are there?", "table", "Nine projects"],
+    ["What is your most impactful project?", "table", "Supervisor-Agent"],
+    ["Have you led a team?", "search", "doesn't mention managing people", "plant operator to CEO"],
+    ["Have you worked with causal inference?", "search", "DoubleML"],
+    ["Have you managed stakeholders?", "search", "plant operator to CEO"],
+    ["Did you win any hackathon?", "search", "GDNA Hackathon 2026", "GDNA Hackathon 2.0"],
+    ["Have you done predictive maintenance?", "search", "HEMM"],
+    ["Tell me about HEMM", "search", "work order"],
+    ["Have you built RCA agents?", "search", "supervisor agent"],
+    ["What did you study?", "search", "Plaksha"],
+    ["Where are you based?", "search", "Bengaluru"],
+    ["What are your certifications?", "search", "Databricks Generative AI"],
+    ["Do you know Java?", "search", "Nothing on this page"],
+    ["asdfgh", "search", "Nothing on this page"],
+    ["<img src=x onerror=alert(1)>", "search", "Nothing on this page"],
+    ["hello", "search", "Ask about a project"],
+    ["What happens at 1050 °C and 120 t/h?", "twin", "At 1050 °C and 120 t/h"],
+    ["And at 980?", "twin", "At 980 °C and 120 t/h"],
+    ["what happens at -50 C", "twin", "only covers", "At 900 °C"],
+    ["run it at 1850 F", "twin", "At 1010 °C"],
+    ["best settings for quality", "twin", "right first time"],
+];
+const frame = document.querySelector("iframe");
+await new Promise(done => frame.contentDocument?.readyState === "complete" && frame.contentWindow.location.href !== "about:blank" ? done() : frame.addEventListener("load", done, { once: true }));
+const { ask } = await frame.contentWindow.eval(`import("${new URL("../js/agent.js", location.href)}")`);
+let failed = 0;
+for (const [question, tool, ...expected] of CASES) {
+    const result = ask(question), text = [result.answer].flat().map(el => el.textContent).join(" ");
+    const problems = expected.filter(e => e[0] === "!" ? text.includes(e.slice(1)) : !text.includes(e)).map(e => `expected ${e}`);
+    if (result.tool !== tool) problems.unshift(`went to ${result.tool}, not ${tool}`);
+    const li = document.createElement("li");
+    li.textContent = problems.length ? `${question}: ${problems.join("; ")}. Got: ${text}` : question;
+    if (problems.length) { li.className = "fail"; failed++; }
+    document.getElementById("results").append(li);
+}
+document.getElementById("summary").textContent = failed ? `${failed} of ${CASES.length} failed` : `All ${CASES.length} passed`;
+</script>
+</html>
