@@ -9,7 +9,7 @@ Personal portfolio of a Forward Deployed Engineer building production agentic AI
 ## What's on the page
 
 - **A working digital twin.** The hero is a toy alumina calciner. Set what matters (production, quality, energy) and a particle swarm searches for the best operating point, live. The coefficients are invented; there is no plant data in this repo.
-- **A miniature supervisor agent.** It classifies a question, routes it to one of three tools (BM25 search over the page, a small query engine over projects and roles, or the twin), remembers the last turn, and shows its working. No language model and no network calls.
+- **A miniature supervisor agent.** It scores a question against keyword rules, routes it to one of three tools (BM25 search over the page, a small query engine over projects and roles, or the twin), remembers the last turn, and shows its working. No language model and no network calls.
 - **Eight projects**, each with its own link, such as [`#digital-twin`](https://superbham26.github.io/portfolio/#digital-twin).
 - **One colour rule**, borrowed from control rooms: the screen stays grey, and orange is reserved for live values and results.
 
@@ -26,8 +26,9 @@ css/styles.css        Styles and theme tokens
 js/init.js            Runs before first paint: theme and JS flag
 js/twin-model.js      The toy calciner and the particle swarm, no DOM
 js/operating-map.js   Draws the map and runs the console under it
-js/agent.js           Classifier, tools and memory for the Ask section
+js/agent.js           Routing rules, tools and memory for the Ask section
 js/main.js            Theme, project sheet, contact
+tests/                Twin model tests, and questions the agent must answer
 assets/fonts/         Archivo, subset and self-hosted (SIL Open Font License)
 resume.pdf            Downloadable résumé
 ```
@@ -41,6 +42,14 @@ python3 -m http.server 8000
 ```
 
 Then open http://localhost:8000.
+
+## Test
+
+```sh
+node --test
+```
+
+That covers the twin model. For the agent, serve the site and open http://localhost:8000/tests/ask.html.
 
 ## Deployment
 

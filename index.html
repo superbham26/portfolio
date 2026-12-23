@@ -68,7 +68,7 @@
         <canvas id="field" aria-hidden="true"></canvas>
         <div class="hero-text">
             <h1>Builds systems people use every&nbsp;day.</h1>
-            <p>I'm a Forward Deployed Engineer. I embed with plant operators, scope the problem on the ground, and ship agentic AI and prescriptive ML that they keep using after I leave the room.</p>
+            <p>I'm a Forward Deployed Engineer at Aditya Birla, building agentic AI and prescriptive ML for heavy manufacturing. The digital twin I helped build is in <b>daily</b> use by plant operators, and my supervisor agent adds <b>400&nbsp;hours a year</b> of first-time-right production.</p>
             <div class="actions">
                 <a class="btn" href="#contact">Let's talk</a>
                 <a class="link" href="resume.pdf" download="Shubham_Jain_Resume.pdf">Download résumé</a>
@@ -95,7 +95,7 @@
             <tbody>
                 <tr><th scope="row">Temperature</th><td data-now="t"></td><td data-best="t"></td></tr>
                 <tr><th scope="row">Feed rate</th><td data-now="f"></td><td data-best="f"></td></tr>
-                <tr><th scope="row">Surface area</th><td data-now="ssa"></td><td data-best="ssa"></td></tr>
+                                <tr><th scope="row">First-time-right</th><td data-now="ftr"></td><td data-best="ftr"></td></tr>
                 <tr><th scope="row">Output</th><td data-now="output"></td><td data-best="output"></td></tr>
                 <tr><th scope="row">Energy</th><td data-now="energy"></td><td data-best="energy"></td></tr>
             </tbody>
@@ -127,7 +127,7 @@
                 <svg class="art" viewBox="0 0 400 220" aria-hidden="true" id="frontArt"></svg>
                 <h4>Calcination Digital Twin</h4>
                 <p>A virtual calciner that tries every trade-off first, so the real plant doesn't have to.</p>
-                <p class="result">Used daily by plant operators</p>
+                <p class="result"><b>Daily</b> use by plant operators</p>
             </a>
             <a class="panel" href="#plant-data-app" data-sheet>
                 <div class="art chat" aria-hidden="true">
@@ -137,7 +137,7 @@
                 </div>
                 <h4>Conversational Plant Data App</h4>
                 <p>Operators ask in plain English; leadership gets its own view.</p>
-                <p class="result">Self-serve process data, operator to leadership</p>
+                <p class="result">Prescriptions, alerts and data quality in one place</p>
             </a>
             <a class="panel wide" href="#ssa-engine" data-sheet>
                 <svg class="art" viewBox="0 0 640 200" aria-hidden="true">
@@ -154,14 +154,14 @@
                 <p class="result">Built to raise first-time-right rates</p>
             </a>
         </div>
-        <p class="note">Drawings are schematic and show no plant data.</p>
+        <p class="note">First-time-right means product that meets spec on the first pass. Drawings are schematic and show no plant data.</p>
 
         <h3 class="sub">Everywhere else</h3>
         <ul class="rows">
             <li><a href="#claims-engine" data-sheet><h4>AI Claims Engine</h4><p>Flags suspicious insurance claims before an investigator has to dig.</p><p class="result"><b>40%</b> less manual processing time</p></a></li>
-            <li><a href="#disease-hotspots" data-sheet><h4>Disease Hotspot Forecasting</h4><p>Multi-week risk forecasts that flag outbreaks before they happen.</p><p class="result"><b>₹5M+</b> business value generated</p></a></li>
+            <li><a href="#disease-hotspots" data-sheet><h4>Disease Hotspot Forecasting</h4><p>Multi-week risk forecasts that spot disease hotspots early.</p><p class="result"><b>₹5M+</b> business value generated</p></a></li>
             <li><a href="#nl2sql-agent" data-sheet><h4>NL2SQL Agent</h4><p>Business teams query data conversationally, without SQL.</p><p class="result"><b>1st</b> GDNA Hackathon 2026</p></a></li>
-            <li><a href="#quant-platform" data-sheet><h4>Quant Trading Platform</h4><p>Momentum strategies across 1,100+ equities.</p><p class="result"><b>+15%</b> against the NIFTY50</p></a></li>
+            <li><a href="#quant-platform" data-sheet><h4>Quant Trading Platform</h4><p>Momentum strategies across 1,100+ equities.</p><p class="result">+15% against the NIFTY50, from a 2023 internship</p></a></li>
         </ul>
     </section>
 
@@ -169,7 +169,7 @@
         <div class="ask-intro">
             <h2 class="title" id="askTitle">Ask</h2>
             <p>A miniature of the supervisor agent. It decides what kind of question you asked, hands it to one of three tools, and shows its working.</p>
-            <p class="note">There is no language model behind this. A keyword classifier, a search index and the twin above all run in your browser, and nothing you type leaves it.</p>
+            <p class="note">There is no language model behind this. Keyword rules, a search index and the twin above all run in your browser, and nothing you type leaves it.</p>
         </div>
         <div class="ask-main">
             <form id="askForm" autocomplete="off">
@@ -178,10 +178,10 @@
                 <button class="btn" type="submit">Ask</button>
             </form>
             <div class="suggest" id="suggest" role="group" aria-label="Example questions">
-                <button type="button">Have you worked with causal inference?</button>
+                <button type="button">What do you do?</button>
+                <button type="button">How many years of experience do you have?</button>
                 <button type="button">Which projects used RAG?</button>
                 <button type="button">What happens at 1050 °C and 120 t/h?</button>
-                <button type="button">How long have you been at Aditya Birla?</button>
             </div>
             <div class="log" id="log" aria-live="polite"></div>
         </div>
@@ -317,7 +317,7 @@
             <p class="lead">A virtual calciner that tries every trade-off first, so the real plant doesn't have to.</p>
             <p class="result"><b>Daily</b> use by plant operators</p>
             <ol class="flow"><li>High-frequency sensor data</li><li>ML models</li><li>Simulation</li><li>Production, quality and energy trade-off</li></ol>
-            <p class="body">Analytics layer of a calcination digital twin, built end to end: high-frequency sensor data fused with ML models for simulation-based optimization across production, quality, and energy trade-offs.</p>
+            <p class="body">Analytics layer of a calcination digital twin, built end to end: high-frequency sensor data fused with ML models for simulation-based optimization across production, quality, and energy trade-offs. It started with weeks alongside the operators, scoping the problem on the ground.</p>
             <p class="plain">Moved into an alumina plant for weeks, learned to speak fluent operator, then built the plant a helpful twin.</p>
             <p class="tools-used">Sensor fusion, ML models, Simulation, Multi-objective optimization</p>
             <p class="try needs-js"><a href="#top">Try the toy version</a></p>
@@ -351,7 +351,7 @@
         </article>
         <article id="disease-hotspots" data-area="Spatiotemporal ML" data-result="₹5M+ business value generated">
             <h2>Disease Hotspot Forecasting</h2>
-            <p class="lead">Multi-week risk forecasts that flag outbreaks before they happen.</p>
+            <p class="lead">Multi-week risk forecasts that spot disease hotspots early.</p>
             <p class="result"><b>₹5M+</b> business value generated</p>
             <ol class="flow"><li>Geospatial and time-series data</li><li>Feature engineering</li><li>Spatiotemporal model</li><li>Multi-week risk forecast for underwriting</li></ol>
             <p class="body">Spatiotemporal ML model for early disease hotspot detection, built on geospatial and time-series feature engineering, delivering multi-week risk forecasts for proactive underwriting.</p>
@@ -370,7 +370,7 @@
         <article id="quant-platform" data-area="Quant research" data-result="+15% against the NIFTY50, 25% return improvement">
             <h2>Quant Trading Platform</h2>
             <p class="lead">Momentum strategies across 1,100+ equities.</p>
-            <p class="result"><b>+15%</b> against the NIFTY50, with a 25% return improvement</p>
+            <p class="result">+15% against the NIFTY50 and a 25% return improvement, from a 2023 internship</p>
             <ol class="flow"><li>1,100+ equities</li><li>Momentum signals</li><li>Backtesting</li><li>Portfolio optimization and risk</li></ol>
             <p class="body">Proprietary momentum-based trading algorithms with a systematic backtesting framework, plus portfolio optimization and risk management across a large equity universe.</p>
             <p class="plain">Math beats gut feeling every time.</p>
