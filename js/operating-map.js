@@ -16,7 +16,7 @@ const LEVELS = 13;           // contour lines
 const CELL = 6;              // px between field samples
 
 const swarm = createSwarm(38);
-let now = { t: 1062, f: 95 };
+let now = { t: 1040, f: 130 };
 let target = readWeights(), weights = { ...target };   // drawn weights ease towards the target
 let best = createSwarm().solve(target);
 let searching = true, visible = true, frame = 0, lastStep = 0, glide = null;
@@ -219,14 +219,12 @@ function draw(k = 1, reshaping = false) {
 }
 
 /* ---------- Console ---------- */
-const units = { t: v => `${v.toFixed(0)} °C`, f: v => `${v.toFixed(0)} t/h`, ssa: v => `${v.toFixed(1)} m²/g`, output: v => `${v.toFixed(0)} t/h`, energy: v => `${v.toFixed(2)} GJ/t` };
+const units = { t: v => `${v.toFixed(0)} °C`, f: v => `${v.toFixed(0)} t/h`, ftr: v => `${(v * 100).toFixed(0)}%`, output: v => `${v.toFixed(0)} t/h`, energy: v => `${v.toFixed(2)} GJ/t` };
 
 function fill(which, point) {
     const values = { ...point, ...simulate(point.t, point.f) };
     for (const [key, show] of Object.entries(units)) {
-        const cell = document.querySelector(`[data-${which}="${key}"]`);
-        cell.textContent = show(values[key]);
-        if (key === "ssa") cell.classList.toggle("off", !values.inSpec);
+        document.querySelector(`[data-${which}="${key}"]`).textContent = show(values[key]);
     }
 }
 
@@ -236,7 +234,14 @@ function advise() {
     if (Math.abs(dt) >= 2) parts.push(`${dt > 0 ? "raise" : "lower"} temperature by ${Math.abs(dt)} °C`);
     if (Math.abs(df) >= 2) parts.push(`${df > 0 ? "raise" : "cut"} feed by ${Math.abs(df)} t/h`);
     const text = parts.join(" and ");
-    advice.textContent = text ? text[0].toUpperCase() + text.slice(1) + "." : "You're at the best point. Change what matters, or drag yourself off it.";
+    const [from, to] = [now, best].map(p => simulate(p.t, p.f));
+    advice.textContent = text ? `${text[0].toUpperCase()}${text.slice(1)}.` : "You're at the best point. Change what matters, or drag yourself off it.";
+    if (text) {
+        const outcome = document.createElement("span");
+        outcome.className = "outcome";
+        outcome.textContent = ` Output goes from ${from.output.toFixed(0)} to ${units.output(to.output)}, first-time-right from ${units.ftr(from.ftr)} to ${units.ftr(to.ftr)}.`;
+        advice.append(outcome);
+    }
     apply.disabled = !text;
 }
 

@@ -7,6 +7,10 @@ export const SPEC = { min: 70, max: 80 };                // surface area window,
 const clamp = (v, [lo, hi]) => Math.min(hi, Math.max(lo, v));
 export const clampPoint = p => ({ t: clamp(p.t, RANGE.t), f: clamp(p.f, RANGE.f) });
 
+/* Share of a bell curve that falls inside the spec window (logistic approximation of the normal CDF). */
+const below = z => 1 / (1 + Math.exp(-1.702 * z));
+const shareInSpec = (mean, spread) => below((SPEC.max - mean) / spread) - below((SPEC.min - mean) / spread);
+
 /* What the plant would do at one operating point. */
 export function simulate(t, f) {
     // Hotter, or slower feed (longer in the furnace), means more severe calcination.
@@ -16,18 +20,19 @@ export function simulate(t, f) {
     const conversion = 1 / (1 + Math.exp(-(t - 925 - 0.55 * (f - 118)) / 16));
     const output = f * conversion;
     // Fixed heat losses punish low feed, blower load punishes high feed, and heat always costs.
-    const energy = 2.72 + 0.55 * ((t - 900) / 200) + 0.42 * ((f - 116) / 40) ** 2 + 0.35 * (1 - conversion);
-    return { ssa, output, energy, inSpec: ssa >= SPEC.min && ssa <= SPEC.max };
+    const energy = 2.5 + 1.1 * ((t - 900) / 200) + 0.4 * ((f - 102) / 40) ** 2 + 0.35 * (1 - conversion);
+    // Rushed material calcines unevenly. Heat can fix the average but not the spread, so quality costs throughput.
+    const spread = 2 + 5.5 * Math.max(0, (f - 76) / 80) ** 1.4;
+    return { ssa, output, energy, ftr: shareInSpec(ssa, spread) };   // ftr: first-time-right
 }
 
 /* How good that point is, 0 to 1, given what the visitor cares about. */
 export function score(t, f, w) {
-    const { ssa, output, energy } = simulate(t, f);
-    const production = clamp((output - 70) / 88, [0, 1]);
-    const quality = Math.exp(-(((ssa - 75) / 7) ** 2));
-    const thrift = clamp((3.75 - energy) / 0.95, [0, 1]);
+    const { output, energy, ftr } = simulate(t, f);
+    const production = clamp((output - 60) / 100, [0, 1]);
+    const thrift = clamp((3.7 - energy) / 0.9, [0, 1]);
     const total = w.production + w.quality + w.energy || 1;
-    return (w.production * production + w.quality * quality + w.energy * thrift) / total;
+    return (w.production * production + w.quality * ftr + w.energy * thrift) / total;
 }
 
 /* Particle swarm optimisation, the ordinary kind: each particle is pulled towards the best
