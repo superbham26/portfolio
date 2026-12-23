@@ -68,7 +68,7 @@
         <canvas id="field" aria-hidden="true"></canvas>
         <div class="hero-text">
             <h1>Builds systems people use every&nbsp;day.</h1>
-            <p>I'm a Forward Deployed Engineer at Aditya Birla, building agentic AI and prescriptive ML for heavy manufacturing. The digital twin I helped build is in <b>daily</b> use by plant operators, and my supervisor agent adds <b>400&nbsp;hours a year</b> of first-time-right production.</p>
+            <p>I'm a Forward Deployed Engineer at Aditya Birla, building agentic AI and prescriptive ML for heavy manufacturing. I got a digital twin into <b>daily</b> use by plant operators, and its supervisor agent adds <b>400&nbsp;hours a year</b> of first-time-right production.</p>
             <div class="actions">
                 <a class="btn" href="#contact">Let's talk</a>
                 <a class="link" href="resume.pdf" download="Shubham_Jain_Resume.pdf">Download résumé</a>
@@ -115,8 +115,8 @@
                 <div class="art routes" aria-hidden="true">
                     <span class="node asker">Plant question</span>
                     <span class="node boss">Supervisor</span>
-                    <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 50C50 50 50 16.7 100 16.7"/><path class="live" d="M0 50H100"/><path d="M0 50C50 50 50 83.3 100 83.3"/></svg>
-                    <span class="tools"><span class="node">Vector Search</span><span class="node live">Genie Space</span><span class="node">Model endpoint</span></span>
+                    <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 50C50 50 50 10 100 10"/><path d="M0 50C50 50 50 30 100 30"/><path class="live" d="M0 50H100"/><path d="M0 50C50 50 50 70 100 70"/><path d="M0 50C50 50 50 90 100 90"/></svg>
+                    <span class="tools"><span class="node">Simulation</span><span class="node">RAG</span><span class="node live">RCA agent</span><span class="node">Genie Space</span><span class="node">Model endpoint</span></span>
                     <span class="node memory">Session and long-term memory</span>
                 </div>
                 <h4>Supervisor-Agent AI System</h4>
@@ -137,7 +137,7 @@
                 </div>
                 <h4>Conversational Plant Data App</h4>
                 <p>Operators ask in plain English; leadership gets its own view.</p>
-                <p class="result">Prescriptions, alerts and data quality in one place</p>
+                <p class="result">Prescriptions, alerting and data-quality pages built in</p>
             </a>
             <a class="panel wide" href="#ssa-engine" data-sheet>
                 <svg class="art" viewBox="0 0 640 200" aria-hidden="true">
@@ -160,6 +160,7 @@
         <ul class="rows">
             <li><a href="#claims-engine" data-sheet><h4>AI Claims Engine</h4><p>Flags suspicious insurance claims before an investigator has to dig.</p><p class="result"><b>40%</b> less manual processing time</p></a></li>
             <li><a href="#disease-hotspots" data-sheet><h4>Disease Hotspot Forecasting</h4><p>Multi-week risk forecasts that spot disease hotspots early.</p><p class="result"><b>₹5M+</b> business value generated</p></a></li>
+            <li><a href="#fleet-health" data-sheet><h4>Agentic Fleet Health Monitoring</h4><p>Ranks heavy earth-moving machines by urgency every day, explains the likely cause and drafts a work order.</p><p class="result"><b>2nd</b> AI GDNA Hackathon 2.0</p></a></li>
             <li><a href="#nl2sql-agent" data-sheet><h4>NL2SQL Agent</h4><p>Business teams query data conversationally, without SQL.</p><p class="result"><b>1st</b> GDNA Hackathon 2026</p></a></li>
             <li><a href="#quant-platform" data-sheet><h4>Quant Trading Platform</h4><p>Momentum strategies across 1,100+ equities.</p><p class="result">+15% against the NIFTY50, from a 2023 internship</p></a></li>
         </ul>
@@ -199,10 +200,10 @@
                     <h4>Forward Deployed Engineer</h4>
                     <p class="when"><time datetime="2026-01">Jan 2026</time> – Present</p>
                     <ul>
-                        <li>Embedded with plant operators for weeks to scope the problem on the ground, then led the analytics layer of a calcination digital twin end to end across production, quality, and energy trade-offs; operators now use it daily.</li>
-                        <li>Architected and deployed a supervisor-agent system with intent classification and tool routing across RAG, Genie Spaces, and model endpoints, with session and long-term memory on Lakebase; adds 400 hours/year of first-time-right production.</li>
-                        <li>Shipped a Databricks App for conversational querying of process data with role-based views, a KPI hierarchy, optimization prescriptions, alerting, and data-quality pages.</li>
-                        <li>Sole owner of the stakeholder chain from plant operator to CEO, including adoption after go-live.</li>
+                        <li>Created and deployed the agentic architecture for a calcination digital twin: a supervisor agent with intent classification and tool routing across simulation, RAG (Databricks Vector Search), RCA agents, Genie Spaces and model endpoints, with session and long-term memory on Lakebase. It replaced manual analyst intervention in plant decision workflows and adds 400 hours a year of first-time-right production.</li>
+                        <li>Got the twin into daily operator use by spending weeks on the floor of a legacy alumina plant to scope the problem, then leading its analytics layer end to end: high-frequency sensor data, ML models and simulation-based optimization across production, quality and energy.</li>
+                        <li>Shipped a Databricks App (Streamlit/React) for conversational queries of process data, with role-based operator and leadership views, a KPI hierarchy (FTR, throughput), optimization prescriptions, alerting and data-quality pages.</li>
+                        <li>Sole owner of the stakeholder chain from plant operator to CEO: turned operator problems into build specs, reported results and shortfalls to leadership, and owned adoption after go-live.</li>
                     </ul>
                 </article>
                 <article data-role>
@@ -269,23 +270,27 @@
         </dl>
     </section>
 
-    <section class="section" id="education">
-        <h2 class="title">Education</h2>
-        <div class="edu">
-            <div>
+    <div class="section pair">
+        <section id="education">
+            <h2 class="title">Education</h2>
+            <div class="pair-body">
                 <h3>B.Tech, Data Science, Economics &amp; Business</h3>
                 <p>Plaksha University, 2021 – 2025</p>
                 <p>CGPA 9.0 out of 10</p>
             </div>
-            <ul>
+        </section>
+        <section id="achievements">
+            <h2 class="title">Achievements</h2>
+            <ul class="pair-body">
+                <li>Winner, GDNA Hackathon 2026, for the <a href="#nl2sql-agent" data-sheet>NL2SQL agent</a></li>
+                <li>Runner-up, AI GDNA Hackathon 2.0, for <a href="#fleet-health" data-sheet>agentic fleet health monitoring</a></li>
                 <li>Databricks Generative AI Engineer Associate (2026)</li>
                 <li>Databricks ML Associate</li>
-                <li>GDNA Hackathon 2026 winner</li>
                 <li>VMart Scholarship, top 1% of cohort</li>
                 <li>Toastmasters Speechcrafter (2025)</li>
             </ul>
-        </div>
-    </section>
+        </section>
+    </div>
 
     <section class="contact" id="contact">
         <h2>Let's build something&nbsp;real.</h2>
@@ -293,7 +298,6 @@
             <p id="contactText">I'm open to opportunities, and based in Bengaluru. If you have a problem that starts on the ground and has to end in production, I'd like to hear about it.</p>
             <div class="actions">
                 <a class="btn" id="email" href="mailto:shubhamajay2@gmail.com">Email me</a>
-                <button class="link needs-js" id="copyEmail" type="button">Copy address</button>
                 <a class="link" href="https://www.linkedin.com/in/shubham-jain26" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                 <a class="link" href="resume.pdf" download="Shubham_Jain_Resume.pdf">Résumé</a>
             </div>
@@ -306,10 +310,10 @@
             <h2>Supervisor-Agent AI System</h2>
             <p class="lead">One agent that routes every plant question to the right tool, and remembers the answer.</p>
             <p class="result"><b>+400</b> hours a year of first-time-right production</p>
-            <ol class="flow"><li>Plant question</li><li>Intent classification</li><li>Vector Search, Genie Space or model endpoint</li><li>Answer, kept in memory</li></ol>
-            <p class="body">Supervisor-agent architecture with intent classification and tool routing across RAG (Databricks Vector Search), Genie Spaces, and model endpoints, backed by session and long-term memory on Lakebase. Replaced manual analyst intervention in plant decision workflows.</p>
+            <ol class="flow"><li>Plant question</li><li>Intent classification</li><li>Simulation, RAG, RCA agent, Genie Space or model endpoint</li><li>Answer, kept in memory</li></ol>
+            <p class="body">The agentic architecture for the calcination digital twin. A supervisor agent classifies intent and routes across simulation, RAG (Databricks Vector Search), root-cause-analysis (RCA) agents, Genie Spaces and model endpoints, backed by session and long-term memory on Lakebase. Replaced manual analyst intervention in plant decision workflows.</p>
             <p class="plain">A middle manager for AI agents, except it actually delegates well. Analysts got their afternoons back.</p>
-            <p class="tools-used">RAG, Vector Search, Genie Spaces, Lakebase memory</p>
+            <p class="tools-used">RAG, Vector Search, RCA agents, Simulation, Genie Spaces, Lakebase memory</p>
             <p class="try needs-js"><a href="#ask">Try the miniature version</a></p>
         </article>
         <article id="digital-twin" data-area="Simulation and optimization" data-result="Used daily by plant operators">
@@ -317,7 +321,7 @@
             <p class="lead">A virtual calciner that tries every trade-off first, so the real plant doesn't have to.</p>
             <p class="result"><b>Daily</b> use by plant operators</p>
             <ol class="flow"><li>High-frequency sensor data</li><li>ML models</li><li>Simulation</li><li>Production, quality and energy trade-off</li></ol>
-            <p class="body">Analytics layer of a calcination digital twin, built end to end: high-frequency sensor data fused with ML models for simulation-based optimization across production, quality, and energy trade-offs. It started with weeks alongside the operators, scoping the problem on the ground.</p>
+            <p class="body">Analytics layer of a calcination digital twin, built end to end: high-frequency sensor data fused with ML models for simulation-based optimization across production, quality, and energy trade-offs. It got into daily use through weeks spent on the plant floor, turning operator problems into build specs, and ownership of adoption from plant operator to CEO.</p>
             <p class="plain">Moved into an alumina plant for weeks, learned to speak fluent operator, then built the plant a helpful twin.</p>
             <p class="tools-used">Sensor fusion, ML models, Simulation, Multi-objective optimization</p>
             <p class="try needs-js"><a href="#top">Try the toy version</a></p>
@@ -358,6 +362,14 @@
             <p class="plain">A crystal ball for disease outbreaks. No magic involved, just spatiotemporal ML.</p>
             <p class="tools-used">Geospatial data, Time series, Feature engineering</p>
         </article>
+        <article id="fleet-health" data-area="Agentic AI" data-result="Runner-up, AI GDNA Hackathon 2.0">
+            <h2>Agentic Fleet Health Monitoring</h2>
+            <p class="lead">Tells a maintenance team which machine to look at first, and why.</p>
+            <p class="result"><b>2nd</b> AI GDNA Hackathon 2.0</p>
+            <ol class="flow"><li>Fleet ranked daily by urgency</li><li>Likely cause explained</li><li>Work order drafted</li></ol>
+            <p class="body">Agentic fleet health monitoring and predictive maintenance for heavy earth-moving machinery (HEMM). It ranks the fleet daily by urgency, explains the likely cause and drafts a work order.</p>
+            <p class="tools-used">AI agents</p>
+        </article>
         <article id="nl2sql-agent" data-area="Agentic AI" data-result="Won the GDNA Hackathon 2026">
             <h2>NL2SQL Agent</h2>
             <p class="lead">Business teams query data conversationally, without SQL.</p>
@@ -381,7 +393,6 @@
 
 <footer>
     <p>© <span id="year">2026</span> Shubham Jain</p>
-    <p><a href="https://github.com/superbham26/portfolio" target="_blank" rel="noopener noreferrer">How this site is built</a></p>
 </footer>
 
 <dialog class="sheet" id="sheet" aria-labelledby="sheetTitle">
